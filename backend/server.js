@@ -3,6 +3,7 @@ const cors = require('cors');
 const dotenv = require('dotenv');
 const path = require('path');
 const os = require('os');
+const fs = require('fs');
 
 // Load environment variables from project root regardless of cwd
 dotenv.config({ path: path.join(__dirname, '../.env') });
@@ -112,10 +113,47 @@ app.get('/api/share-info', (req, res) => {
 app.use(notFoundHandler);
 app.use(errorHandler);
 
+async function initializeDatabaseSchema() {
+    if (process.env.NODE_ENV !== 'production') return;
+
+    const schemaPath = path.join(__dirname, '../database/schema.sql');
+    let schema;
+    try {
+        schema = fs.readFileSync(schemaPath, 'utf8');
+    } catch (error) {
+        console.error('[STARTUP] Could not read database schema:', error.message);
+        return;
+    }
+
+    const statements = schema
+        .split(/;\s*(?:\r?\n|$)/)
+        .map(statement => statement.trim())
+        .filter(statement =>
+            statement &&
+            !/^CREATE DATABASE\b/i.test(statement) &&
+            !/^USE\s+/i.test(statement)
+        );
+
+    for (const statement of statements) {
+        try {
+            await db.query(statement);
+        } catch (error) {
+            if (!['ER_TABLE_EXISTS_ERROR', 'ER_DUP_KEYNAME'].includes(error.code)) {
+                console.error('[STARTUP] Database initialization failed:', error.message);
+                return;
+            }
+        }
+    }
+
+    console.log('[STARTUP] Database schema initialized');
+}
+
 if (require.main === module) {
-    app.listen(PORT, '0.0.0.0', () => {
-        console.log(`ProjectHub is running at http://localhost:${PORT}`);
-        console.log(`Health check: http://localhost:${PORT}/api/health`);
+    initializeDatabaseSchema().finally(() => {
+        app.listen(PORT, '0.0.0.0', () => {
+            console.log(`ProjectHub is running at http://localhost:${PORT}`);
+            console.log(`Health check: http://localhost:${PORT}/api/health`);
+        });
     });
 }
 
