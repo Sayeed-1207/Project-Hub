@@ -1,4 +1,4 @@
-const CACHE_NAME = 'projecthub-v4-clean-theme';
+const CACHE_NAME = 'projecthub-v5-hero-contrast';
 const APP_SHELL = [
   '/',
   '/index.html',
