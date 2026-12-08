@@ -9,7 +9,8 @@ const APP_SHELL = [
   '/design-system.css',
   '/app-shell.css',
   '/app-shell.js',
-  '/app-icon.svg'
+  '/app-icon.svg',
+  '/conference-theme.css'
 ];
 
 self.addEventListener('install', event => {
