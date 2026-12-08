@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProjectHub - Login</title>
+    <link rel="stylesheet" href="/design-system.css">
+    <link rel="stylesheet" href="login.css">
+    <link rel="stylesheet" href="/app-shell.css">
+</head>
+<body>
+    <div class="container">
+        <div class="left-panel">
+            <div class="left-panel-inner">
+                <span class="hero-badge">Developer Showcase & Private Chat</span>
+                <h1>Build, Share &amp; Connect.</h1>
+                <p class="hero-copy">Showcase your student and team projects, discover innovations across organizations, and discuss ideas privately in encrypted 1-on-1 chats.</p>
+                <ul class="hero-features">
+                    <li><span>🚀</span><span>Publish public, organization, or private projects</span></li>
+                    <li><span>🔒</span><span>AES-256-GCM encrypted private project messenger</span></li>
+                    <li><span>💬</span><span>Instant likes, threaded comments &amp; notifications</span></li>
+                </ul>
+            </div>
+        </div>
+        <div class="right-panel">
+            <div class="logo">ProjectHub</div>
+            <div class="tagline">Track your projects and stay organized with ProjectHub.</div>
+            
+            <div id="loginForm" class="login-form">
+                 <form>
+                     <div class="form-group">
+                         <label for="email">Email or Username</label>
+                         <input type="text" id="email" name="email" required placeholder="Enter your email or username">
+                     </div>
+                     <div class="form-group">
+                         <label for="password">Password</label>
+                         <input type="password" id="password" name="password" required>
+                     </div>
+                     <button type="submit" class="btn login-btn">Log In</button>
+                 </form>
+                 <div id="loginError" class="error-message"></div>
+                 <!-- <div class="forgot-password">
+                     <a href="#">Forgot password?</a>
+                 </div> -->
+                <div class="divider">
+                    <span>or</span>
+                </div>
+                 <a href="/create-profile.html" id="registerLink" class="register-link">Create new profile</a>
+            </div>
+            
+        </div>
+    </div>
+    <script src="login.js"></script>
+    <script src="/app-shell.js"></script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProjectHub - Private Messenger</title>
+    <link rel="stylesheet" href="messenger.css">
+    <link rel="stylesheet" href="app-shell.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-left">
+                <a href="/home.html" class="logo-link">
+                    <h1 class="logo">ProjectHub</h1>
+                </a>
+                <span class="security-pill" title="AES-256-GCM encrypted 1-on-1 chats">
+                    🔒 Private Encrypted Messenger
+                </span>
+            </div>
+            <div class="nav-right">
+                <a href="/home.html" class="btn btn-secondary">← Home</a>
+                <a href="/view-profile.html" class="btn btn-secondary">Profile</a>
+                <div class="current-user-chip" id="currentUserChip">
+                    <span class="chip-avatar" id="currentUserInitials">U</span>
+                    <span id="currentUserName">Loading...</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="messenger-shell">
+        <div class="messenger-container">
+            <!-- Left Sidebar: Conversations -->
+            <aside class="conversations-sidebar">
+                <div class="sidebar-header">
+                    <h2>Messages</h2>
+                    <button type="button" class="btn btn-primary btn-sm" id="newChatBtn">+ New Chat</button>
+                </div>
+
+                <div class="sidebar-search">
+                    <input type="text" id="conversationSearch" placeholder="Filter conversations..." autocomplete="off">
+                </div>
+
+                <div id="conversationsLoading" class="sidebar-status">
+                    <div class="loader-sm"></div>
+                    <span>Loading chats...</span>
+                </div>
+
+                <div id="conversationsEmpty" class="sidebar-empty" style="display: none;">
+                    <p>No conversations yet.</p>
+                    <small>Like a project or click <strong>+ New Chat</strong> to message a creator about their project idea.</small>
+                </div>
+
+                <div id="conversationsList" class="conversations-list"></div>
+            </aside>
+
+            <!-- Right Chat Pane -->
+            <section class="chat-panel">
+                <div id="chatPlaceholder" class="chat-placeholder">
+                    <div class="placeholder-icon">🔐</div>
+                    <h3>End-to-End Secured Project Messenger</h3>
+                    <p>Select a conversation on the left or start a new chat to share and discuss project ideas privately.</p>
+                    <button type="button" class="btn btn-primary" id="placeholderNewChatBtn">Start a New Conversation</button>
+                </div>
+
+                <div id="activeChat" class="active-chat" style="display: none;">
+                    <header class="chat-header">
+                        <div class="chat-recipient">
+                            <div class="recipient-avatar" id="recipientAvatar">U</div>
+                            <div class="recipient-meta">
+                                <div class="recipient-title-row">
+                                    <h3 id="recipientName">User Name</h3>
+                                    <span class="recipient-username" id="recipientUsername">@username</span>
+                                </div>
+                                <div class="recipient-subtitle" id="recipientSubtitle"></div>
+                            </div>
+                        </div>
+                        <div class="chat-header-actions">
+                            <a href="#" id="viewRecipientProfile" class="btn btn-secondary btn-sm">View Profile</a>
+                        </div>
+                    </header>
+
+                    <!-- Project Context Banner (shown when conversation is tied to a project) -->
+                    <div id="projectContextBanner" class="project-context-banner" style="display: none;">
+                        <div class="context-info">
+                            <span class="context-label">💡 Discussing Project Idea:</span>
+                            <a href="#" id="contextProjectLink" class="context-project-name">Project Name</a>
+                        </div>
+                    </div>
+
+                    <!-- Security Notice -->
+                    <div class="encryption-banner" id="encryptionBanner">
+                        🔒 <span>Encrypted 1-on-1 Channel — Only you and <strong id="securityPeerName">this user</strong> can read these messages.</span>
+                    </div>
+
+                    <!-- Messages Feed -->
+                    <div id="messagesContainer" class="messages-container">
+                        <div id="messagesLoading" class="messages-loading" style="display: none;">
+                            <div class="loader-sm"></div>
+                            <span>Decrypting messages...</span>
+                        </div>
+                        <div id="messagesList" class="messages-list"></div>
+                    </div>
+
+                    <!-- Composer -->
+                    <form id="messageForm" class="message-composer">
+                        <textarea id="messageInput" rows="1" maxlength="5000" placeholder="Write a private message about this project idea... (Enter to send, Shift+Enter for new line)" required></textarea>
+                        <button type="submit" class="btn btn-primary send-btn" id="sendMessageBtn">
+                            Send ➤
+                        </button>
+                    </form>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- New Chat Modal -->
+    <div id="newChatModal" class="modal">
+        <div class="modal-overlay" id="newChatOverlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Start Private Conversation</h3>
+                <button type="button" class="modal-close" id="closeNewChatModal">×</button>
+            </div>
+            <div class="modal-body">
+                <input type="text" id="userSearchInput" class="user-search-input" placeholder="Search by name, @username, or organization..." autocomplete="off">
+                <div id="userSearchResults" class="user-search-results">
+                    <p class="search-hint">Loading users...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="auth-manager.js"></script>
+    <script src="messenger.js"></script>
+    <script src="app-shell.js"></script>
+</body>
+</html>

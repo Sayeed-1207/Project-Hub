@@ -1,0 +1,23 @@
+{
+  "name": "ProjectHub - Project Management Platform",
+  "short_name": "ProjectHub",
+  "description": "Discover, share and manage projects from mobile or desktop.",
+  "start_url": "/app-entry.html",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#050816",
+  "theme_color": "#050816",
+  "categories": ["education", "productivity", "business"],
+  "icons": [
+    { "src": "/app-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "app-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/app-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "/app-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Discover Projects", "url": "/", "icons": [{ "src": "/app-icon-192.png", "sizes": "192x192" }] },
+    { "name": "Messages", "url": "/messenger.html", "icons": [{ "src": "/app-icon-192.png", "sizes": "192x192" }] },
+    { "name": "My Profile", "url": "/view-profile.html", "icons": [{ "src": "/app-icon-192.png", "sizes": "192x192" }] }
+  ]
+}
