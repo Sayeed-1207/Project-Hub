@@ -66,6 +66,27 @@ app.get('/api/health', async (req, res) => {
     });
 });
 
+// Deployment-safe database configuration diagnostics (never exposes passwords)
+app.get('/api/config-status', async (req, res) => {
+    let database = 'disconnected';
+    try {
+        await db.query('SELECT 1');
+        database = 'connected';
+    } catch (error) {
+        database = 'disconnected';
+    }
+
+    res.status(database === 'connected' ? 200 : 503).json({
+        success: database === 'connected',
+        database,
+        databaseUrlConfigured: Boolean(process.env.MYSQL_URL || process.env.DATABASE_URL),
+        databaseVariablesConfigured: Boolean(
+            process.env.DB_HOST || process.env.MYSQLHOST
+        ),
+        environment: process.env.NODE_ENV || 'development'
+    });
+});
+
 // Return the local network address for sharing the app over the same Wi-Fi/LAN
 app.get('/api/share-info', (req, res) => {
     const interfaces = os.networkInterfaces();
