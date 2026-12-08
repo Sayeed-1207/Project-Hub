@@ -230,8 +230,232 @@ body > .navbar,
 .app-install-close { color: var(--ph-muted) !important; }
 .mobile-app-nav .active { color: var(--ph-accent) !important; }
 
-@media (max-width: 768px) {
-  .page-header { min-height: 180px !important; }
-  .project-card { border-left-width: 4px !important; }
-  .navbar { position: sticky; }
+/* Explicit profile-form contrast */
+.profile-card .header {
+  background: #fff !important;
+  color: var(--ph-ink) !important;
+  border-bottom: 3px solid var(--ph-accent) !important;
+}
+
+.profile-card .header h1,
+.profile-card .header h2,
+.profile-card .form-section h3 {
+  color: var(--ph-ink) !important;
+  -webkit-text-fill-color: var(--ph-ink) !important;
+}
+
+.profile-card .header p,
+.profile-card .login-link {
+  color: var(--ph-muted) !important;
+}
+
+.profile-card .form-group label {
+  color: var(--ph-ink) !important;
+  opacity: 1 !important;
+}
+
+.profile-card .required {
+  color: var(--ph-accent) !important;
+}
+
+.profile-card .form-group input,
+.profile-card .form-group select {
+  background: #fff !important;
+  color: var(--ph-ink) !important;
+  -webkit-text-fill-color: var(--ph-ink) !important;
+  border: 2px solid var(--ph-line) !important;
+  opacity: 1 !important;
+}
+
+.profile-card .form-group input::placeholder {
+  color: #7d8797 !important;
+  -webkit-text-fill-color: #7d8797 !important;
+  opacity: 1 !important;
+}
+
+.profile-card .form-group input:focus,
+.profile-card .form-group select:focus {
+  background: #fff !important;
+  color: var(--ph-ink) !important;
+  border-color: var(--ph-accent) !important;
+}
+
+/* Final cascade fixes for all ProjectHub pages */
+body {
+  background: var(--ph-wash) !important;
+  color: var(--ph-ink) !important;
+}
+
+.landing-page .page-header {
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(rgba(23,32,51,.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(23,32,51,.025) 1px, transparent 1px),
+    #fff !important;
+  background-size: 44px 44px, 44px 44px, auto !important;
+  border: 1px solid var(--ph-line) !important;
+  border-bottom: 4px solid var(--ph-accent) !important;
+  box-shadow: var(--ph-shadow) !important;
+}
+
+.landing-page .page-header h1 {
+  color: var(--ph-ink) !important;
+  background: none !important;
+  -webkit-text-fill-color: var(--ph-ink) !important;
+}
+
+.landing-page .page-header p,
+.landing-page .loading-state p,
+.landing-page .discovery-heading h2,
+.landing-page .project-description,
+.landing-page .author-name,
+.landing-page .view-more,
+.landing-page .empty-state p,
+.landing-page .cta-section p {
+  color: var(--ph-muted) !important;
+}
+
+.landing-page .hero-kicker,
+.landing-page .discovery-heading span,
+.landing-page .project-link,
+.landing-page .author-username {
+  color: var(--ph-accent) !important;
+}
+
+.landing-page .project-card,
+.landing-page .empty-state,
+.landing-page .cta-section {
+  background: #fff !important;
+  color: var(--ph-ink) !important;
+  border: 1px solid var(--ph-line) !important;
+  border-left: 5px solid var(--ph-accent) !important;
+  box-shadow: var(--ph-shadow) !important;
+}
+
+.landing-page .project-card h3,
+.landing-page .empty-state h3,
+.landing-page .cta-section h2,
+.landing-page .discovery-heading h2 {
+  color: var(--ph-ink) !important;
+  -webkit-text-fill-color: var(--ph-ink) !important;
+}
+
+.landing-page .project-card::before { display: none !important; }
+
+.landing-page .privacy-badge,
+.landing-page .tag,
+.landing-page .live-chip {
+  background: var(--ph-accent-soft) !important;
+  color: var(--ph-accent-dark) !important;
+  border: 1px solid #ead7e1 !important;
+}
+
+.landing-page .hero-actions .btn-primary,
+.landing-page .cta-section .btn-primary,
+.landing-page .load-more-container .btn-primary {
+  background: var(--ph-accent) !important;
+  color: #fff !important;
+  border-color: var(--ph-accent) !important;
+}
+
+.landing-page .hero-actions .btn-secondary {
+  background: #fff !important;
+  color: var(--ph-ink) !important;
+  border: 1px solid var(--ph-line) !important;
+}
+
+.profile-page,
+.auth-page {
+  background: var(--ph-wash) !important;
+  color: var(--ph-ink) !important;
+}
+
+.profile-page .container,
+.auth-page .container {
+  color: var(--ph-ink);
+}
+
+.profile-page .profile-card,
+.profile-page .profile-form,
+.profile-page .header {
+  background: #fff !important;
+  color: var(--ph-ink) !important;
+}
+
+.profile-page .header {
+  border-bottom: 3px solid var(--ph-accent) !important;
+}
+
+.profile-page .header h1,
+.profile-page .header h2,
+.profile-page .header p,
+.profile-page .form-section h3,
+.profile-page .form-group label,
+.profile-page .login-link {
+  color: var(--ph-ink) !important;
+  -webkit-text-fill-color: var(--ph-ink) !important;
+  opacity: 1 !important;
+}
+
+.profile-page .header p,
+.profile-page .login-link { color: var(--ph-muted) !important; }
+
+.profile-page .required { color: #c43d68 !important; }
+
+.profile-page .form-group input,
+.profile-page .form-group select,
+.profile-page .form-group textarea {
+  background: #fff !important;
+  color: var(--ph-ink) !important;
+  -webkit-text-fill-color: var(--ph-ink) !important;
+  border: 2px solid var(--ph-line) !important;
+  opacity: 1 !important;
+}
+
+.profile-page .form-group input::placeholder,
+.profile-page .form-group textarea::placeholder {
+  color: #7d8797 !important;
+  -webkit-text-fill-color: #7d8797 !important;
+  opacity: 1 !important;
+}
+
+.profile-page .form-group input:focus,
+.profile-page .form-group select:focus,
+.profile-page .form-group textarea:focus {
+  border-color: var(--ph-accent) !important;
+  box-shadow: 0 0 0 4px rgba(180,77,120,.10) !important;
+}
+
+.profile-page .btn-primary,
+.auth-page .login-btn {
+  background: var(--ph-accent) !important;
+  color: #fff !important;
+  border-color: var(--ph-accent) !important;
+}
+
+.auth-page .right-panel,
+.auth-page .login-form {
+  background: #fff !important;
+  color: var(--ph-ink) !important;
+}
+
+.auth-page .logo,
+.auth-page .tagline,
+.auth-page .form-group label,
+.auth-page .divider,
+.auth-page .register-link {
+  color: var(--ph-ink) !important;
+  -webkit-text-fill-color: var(--ph-ink) !important;
+}
+
+.auth-page .form-group input {
+  background: #fff !important;
+  color: var(--ph-ink) !important;
+  -webkit-text-fill-color: var(--ph-ink) !important;
+}
+
+.auth-page .form-group input::placeholder {
+  color: #7d8797 !important;
+  -webkit-text-fill-color: #7d8797 !important;
 }

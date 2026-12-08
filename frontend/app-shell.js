@@ -64,61 +64,6 @@
     return;
   }
 
-  const shareFab = document.createElement('button');
-  shareFab.type = 'button';
-  shareFab.className = 'ph-share-fab';
-  shareFab.innerHTML = '↗ Share App';
-  document.body.appendChild(shareFab);
-
-  const sharePanel = document.createElement('div');
-  sharePanel.className = 'ph-share-panel';
-  sharePanel.innerHTML = `
-    <h3>Share ProjectHub</h3>
-    <p>Friends on the same Wi-Fi or network can open this address.</p>
-    <input class="ph-share-url" readonly aria-label="ProjectHub share link">
-    <div class="ph-share-actions">
-      <button type="button" class="ph-share-copy">Copy Link</button>
-      <button type="button" class="ph-share-close">Close</button>
-    </div>`;
-  document.body.appendChild(sharePanel);
-
-  shareFab.addEventListener('click', async () => {
-    sharePanel.classList.add('show');
-    const urlInput = sharePanel.querySelector('.ph-share-url');
-    urlInput.value = window.location.origin;
-
-    try {
-      const response = await fetch('/api/share-info');
-      const data = await response.json();
-      if (response.ok && data.data?.urls?.length) {
-        urlInput.value = data.data.urls[0];
-      }
-    } catch (_) {}
-
-    if (navigator.share) {
-      const nativeShare = sharePanel.querySelector('.ph-share-copy');
-      nativeShare.textContent = 'Share / Copy';
-      nativeShare.onclick = async () => {
-        try {
-          await navigator.share({ title: 'ProjectHub', text: 'Join my ProjectHub workspace', url: urlInput.value });
-        } catch (_) {
-          await navigator.clipboard?.writeText(urlInput.value);
-          nativeShare.textContent = 'Copied!';
-          setTimeout(() => nativeShare.textContent = 'Share / Copy', 1600);
-        }
-      };
-    } else {
-      const copyButton = sharePanel.querySelector('.ph-share-copy');
-      copyButton.onclick = async () => {
-        await navigator.clipboard?.writeText(urlInput.value);
-        copyButton.textContent = 'Copied!';
-        setTimeout(() => copyButton.textContent = 'Copy Link', 1600);
-      };
-    }
-  });
-
-  sharePanel.querySelector('.ph-share-close').addEventListener('click', () => sharePanel.classList.remove('show'));
-
   if (document.querySelector('.navbar') && window.innerWidth <= 768) {
     const current = location.pathname;
     const nav = document.createElement('nav');
