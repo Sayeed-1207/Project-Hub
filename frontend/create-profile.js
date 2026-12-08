@@ -221,7 +221,10 @@ form.addEventListener('submit', async (e) => {
             body: JSON.stringify(formData)
         });
         
-        const data = await response.json();
+        const data = await response.json().catch(() => ({
+            success: false,
+            message: 'The server returned an invalid response. Please try again.'
+        }));
         
         if (response.ok && data.success) {
             showAlert('Profile created successfully! Redirecting...', 'success');

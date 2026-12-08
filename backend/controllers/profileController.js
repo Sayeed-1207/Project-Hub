@@ -80,10 +80,23 @@ exports.createProfile = async (req, res) => {
         // Hash password
         const hashedPassword = await bcrypt.hash(password, 10);
         
+        // Normalize optional fields for MySQL and prevent undefined bind parameters.
+        const profileValues = [
+            String(username).trim(),
+            String(name).trim(),
+            String(email).trim().toLowerCase(),
+            hashedPassword,
+            phone ? String(phone).trim() : null,
+            position,
+            organization ? String(organization).trim() : null,
+            github_url ? String(github_url).trim() : null,
+            linkedin_url ? String(linkedin_url).trim() : null
+        ];
+
         // Insert new user
         const [result] = await db.query(
             'INSERT INTO users (username, name, email, password, phone, position, organization, github_url, linkedin_url) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)',
-            [username, name, email, hashedPassword, phone, position, organization, github_url, linkedin_url]
+            profileValues
         );
         
         // Generate JWT token for the new user
@@ -102,10 +115,21 @@ exports.createProfile = async (req, res) => {
         });
     } catch (error) {
         console.error('Error creating profile:', error);
-        res.status(500).json({ 
-            success: false, 
-            message: 'Error creating profile',
-            error: error.message 
+
+        if (error.code === 'ER_DUP_ENTRY') {
+            return res.status(409).json({
+                success: false,
+                message: 'Username or email already exists'
+            });
+        }
+
+        const databaseUnavailable = ['ECONNREFUSED', 'PROTOCOL_CONNECTION_LOST', 'ETIMEDOUT', 'ENOTFOUND'].includes(error.code);
+        return res.status(databaseUnavailable ? 503 : 500).json({
+            success: false,
+            message: databaseUnavailable
+                ? 'Database unavailable. Please try again shortly.'
+                : 'Error creating profile',
+            error: process.env.NODE_ENV === 'production' ? undefined : error.message
         });
     }
 };
